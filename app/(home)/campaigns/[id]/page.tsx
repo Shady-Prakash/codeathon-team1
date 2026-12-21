@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState, useCallback, useEffect } from "react";
-import ReactHtmlParser from "react-html-parser";
+
 
 import {
   FaFacebookF,
@@ -78,23 +78,21 @@ export default function CampaignDetails() {
     <div className="m-6 p-6 max-w-4xl mx-auto bg-white rounded-lg shadow-md border-solid border-slate-100 border-2">
       <header className="flex flex-col items-start mb-6">
         <h1 className="text-4xl font-extrabold text-gray-900">
-          {campaign?.title}
+          {campaign?.name}
         </h1>
         <p className="text-lg text-gray-600 mt-1">{campaign?.category?.name}</p>
       </header>
 
       <section className="mb-6">
         <img
-          src={campaign?.imageUrl}
-          alt={campaign.title}
+          src={campaign?.imageUrl || campaign?.image}
+          alt={campaign?.title || "Campaign image"}
           className="w-full h-80 object-cover rounded-lg shadow-lg"
         />
         <p className="mt-4 text-gray-800 leading-relaxed">
           {isReadMore
-            ? ReactHtmlParser(campaign?.description)
-            : ReactHtmlParser(
-              `${campaign?.description.toString().slice(0, 200)}...`
-            )}
+            ? campaign?.description
+            : `${campaign?.description?.toString().slice(0, 200) ?? ''}...`}
           <button
             onClick={toggleReadMore}
             className="text-blue-500 hover:underline ml-1"
